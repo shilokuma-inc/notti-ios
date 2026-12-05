@@ -6,7 +6,7 @@
 import SwiftData
 import SwiftUI
 
-/// おやすみ時間（通知しない時間帯）の設定画面。完了ですべての通知を登録し直す
+/// おやすみ時間（通知しない時間帯）の設定画面。完了ですべての通知を登録し直す。いちばん下にアプリの著作権表示を出す
 struct QuietHoursView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -49,6 +49,11 @@ struct QuietHoursView: View {
                     Section {
                         PendingLimitNotice(requestCount: requestCount)
                     }
+                }
+                // アプリに設定の画面が無いので、設定の画面にあたるこの画面のいちばん下に著作権表示を出す
+                Section {
+                } footer: {
+                    AppCopyrightFooter()
                 }
             }
             .navigationTitle("おやすみ時間")
